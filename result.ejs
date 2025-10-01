@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Joke</title>
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>heres a joke - is it funny?</h1>
+        </header>
+
+        <div class="joke-container">
+            <!-- joke category -->
+            <div class="joke-category">
+                <span class="badge"><%= joke.category %></span>
+                <% if (joke.type === 'single') { %>
+                    <span class="badge badge-type">One-liner</span>
+                <% } else { %>
+                    <span class="badge badge-type">Two-part</span>
+                <% } %>
+            </div>
+
+            <!-- joke content -->
+            <div class="joke-content">
+                <% if (joke.type === 'single') { %>
+                    <!-- Single-line joke -->
+                    <p class="joke-text"><%= joke.joke %></p>
+                <% } else { %>
+                    <!-- Two-part joke (setup and delivery) -->
+                    <p class="joke-setup"><strong>Setup:</strong> <%= joke.setup %></p>
+                    <p class="joke-delivery"><strong>Punchline:</strong> <%= joke.delivery %></p>
+                <% } %>
+            </div>
+
+            <!-- Action -->
+            <div class="action-buttons">
+                <a href="/" class="btn-primary">Get Another Joke</a>
+                <a href="/random" class="btn-secondary">Random Joke</a>
+            </div>
+        </div>
+
+        <!-- Footer with joke metadata -->
+        <div class="joke-meta">
+            <p>Joke ID: <%= joke.id %></p>
+        </div>
+    </div>
+</body>
+</html>
